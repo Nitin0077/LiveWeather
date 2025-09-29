@@ -1,0 +1,69 @@
+<div class="body">
+  <div class="container py-5">
+    <h1 class="text-center text-primary mb-4 display-5 fw-bold" routerLink="/map-weather">
+      🌤️ Weather App
+    </h1>
+
+    <div class="card shadow-lg mx-auto p-4 border-0 rounded-4 bg-light" style="max-width: 550px;">
+      <!-- City search -->
+      <div class="input-group input-group-lg mb-4">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Enter city name"
+          [(ngModel)]="cityName"
+          (keyup.enter)="fetchWeather()"
+        />
+        <button class="btn btn-success px-4" (click)="fetchWeather()">Search</button>
+      </div>
+
+      <!-- Location temperature button -->
+      <div class="text-center mb-3">
+        <button class="btn btn-outline-primary" (click)="fetchWeatherByLocation()">
+          📍 Show My Location Temperature
+        </button>
+      </div>
+
+      <!-- Spinner -->
+      <div class="text-center my-3" *ngIf="loading">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+
+      <!-- Error -->
+      <div *ngIf="error" class="alert alert-danger text-center">{{ error }}</div>
+
+      <!-- Current location temperature -->
+      <div *ngIf="localTemp !== null" class="alert alert-info text-center">
+        Current temperature at your location:
+        <strong>{{ localTemp }} °C</strong>
+      </div>
+
+      <!-- Current city weather -->
+      <div class="weather-result text-center" *ngIf="weatherData.main && !loading">
+        <h2 class="fw-bold">{{ weatherData.name }}, {{ weatherData.sys.country }}</h2>
+        <p class="text-muted mb-3">{{ weatherData.weather[0].description | titlecase }}</p>
+        <img
+          [src]="'https://openweathermap.org/img/wn/' + weatherData.weather[0].icon + '@2x.png'"
+          alt="weather icon"
+          class="mb-3"
+        />
+        <h3 class="display-4 fw-bold mb-3">{{ weatherData.main.temp }}°C</h3>
+
+        <div class="row g-3 justify-content-center">
+          <div class="col-auto p-3 bg-white rounded-3 shadow-sm"><strong>Feels like:</strong> {{ weatherData.main.feels_like }}°C</div>
+          <div class="col-auto p-3 bg-white rounded-3 shadow-sm"><strong>Humidity:</strong> {{ weatherData.main.humidity }}%</div>
+          <div class="col-auto p-3 bg-white rounded-3 shadow-sm"><strong>Wind:</strong> {{ weatherData.wind.speed }} m/s</div>
+        </div>
+
+        <!-- Forecast chart component -->
+        <app-forecast
+          *ngIf="dailyForecast.length"
+          [city]="cityName"
+          [dailyForecast]="dailyForecast">
+        </app-forecast>
+      </div>
+    </div>
+  </div>
+</div>

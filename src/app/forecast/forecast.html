@@ -1,0 +1,13 @@
+<!-- Show the Highcharts chart only if forecast data is available -->
+<div class="forecast-chart" *ngIf="dailyForecast.length">
+  <highcharts-chart
+    [constructorType]="chartConstructor"
+    [options]="chartOptions"
+    style="width: 100%; height: 400px; display: block;"
+  ></highcharts-chart>
+</div>
+
+<!-- Optional: message if there’s no data -->
+<div *ngIf="!dailyForecast.length" class="text-center text-muted">
+  No forecast data to display.
+</div>

@@ -1,0 +1,60 @@
+
+/* .body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+} */
+.body{
+    background: url('https://static.vecteezy.com/system/resources/previews/001/849/560/large_2x/clear-blue-sky-background-free-vector.jpg')
+    center/cover no-repeat;
+  background-attachment: fixed;
+    min-height: 100vh;
+}
+.inner-container{
+    width: 50%;
+    margin: auto;
+    /* display: flex; */
+    justify-content: center;
+    /* gap: 10px; */
+    margin-top: 20px;   
+    background-color: aqua;
+    padding: 20px;
+
+}
+
+.input-box{
+    display: flex;
+    /* gap: 10px; */
+    justify-content: center;
+    align-items: center;
+}
+
+.inner-container input{
+    width: 310px;
+    height: 40px;
+    border-radius: 5px 0px 0px 5px;
+    /* border: 1px solid black; */
+    padding-left: 10px;
+}
+.search-btn{
+    height: 40px;
+    border-radius: 0px 5px 5px 0px;
+    /* border: 1px solid black; */
+    padding: 5px 10px;
+}
+
+.weather-result{
+    background-color: white;
+    margin-top: 20px;
+    padding: 20px;
+}
+body {
+  background: linear-gradient(to right, #74ebd5, #9face6);
+  min-height: 100vh;
+}
+
+.card {
+  backdrop-filter: blur(6px);
+}
